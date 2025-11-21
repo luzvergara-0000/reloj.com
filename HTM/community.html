@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comunidad | Snoopy Watch</title>
+  <link rel="stylesheet" href="SC.css" />
+</head>
+<body class="fondo-comunidad">
+
+  <header class="navbar">
+    <img src="Imagenes/Logo.svg" alt="Logo Snoopy" class="logo">
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="coleccion.html">Colección</a></li>
+        <li><a href="Moodboard.html">Moodboard</a></li>
+        <li><a href="Historia.html">Historia</a></li>
+        <li><a href="community.html">Comunidad</a></li>
+        <li><a href="store.html">Tienda</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <!-- Banner -->
+  <div class="banner-community">
+    
+    <img src="Im_comunidad/Moodboar1d.jpg" alt="Moodboard Snoopy">
+    <div class="banner-text">
+      <h1>Comunidad Snoopy Watch</h1>
+      <p>Historias, opiniones y fans — comparte tu experiencia con la colección</p>
+    </div>
+  </div>
+
+  <main class="container-community">
+
+    
+    <section class="testimonios">
+      <h2 class="titulo-coleccion">Testimonios de coleccionistas</h2>
+
+      <div class="testimonios-grid">
+       
+        <article class="testimonial">
+          <div class="avatar">MC</div>
+          <div class="tx">
+            <h3>Mariana C.</h3>
+            <p class="meta">Coleccionista • Madrid</p>
+            <p class="quote">“El Speedmaster Snoopy es una pieza imprescindible: diseño, historia y un detalle emocional inigualable.”</p>
+          </div>
+        </article>
+
+        <article class="testimonial">
+          <div class="avatar">JL</div>
+          <div class="tx">
+            <h3>Juan L.</h3>
+            <p class="meta">Aficionado • Bogotá</p>
+            <p class="quote">“Compré el 50 aniversario y cada vez que lo uso me recuerda la importancia de los pequeños detalles.”</p>
+          </div>
+        </article>
+
+        <article class="testimonial">
+          <div class="avatar">AR</div>
+          <div class="tx">
+            <h3>Ana R.</h3>
+            <p class="meta">Diseñadora • Ciudad de México</p>
+            <p class="quote">“Me encanta la combinación entre nostalgia y modernidad. La calidad es notable.”</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    
+    <section class="comentarios">
+      <h2 class="titulo-coleccion">Comentarios de la comunidad</h2>
+
+     
+      <div class="nuevo-comentario">
+        <input id="nombre" type="text" placeholder="Tu nombre" />
+        <textarea id="mensaje" placeholder="Comparte tu experiencia (se guardará localmente)"></textarea>
+        <button id="btnPublicar">Publicar comentario</button>
+      </div>
+
+     
+      <div id="listaComentarios" class="lista-comentarios">
+     
+        <div class="comentario">
+          <div class="c-avatar">MR</div>
+          <div class="c-body">
+            <div class="c-meta"><strong>María R.</strong> · 2 días</div>
+            <p>¡El detalle del fondo de caja me enamoró! Un diseño que combina historia y elegancia.</p>
+          </div>
+        </div>
+
+        <div class="comentario">
+          <div class="c-avatar">PC</div>
+          <div class="c-body">
+            <div class="c-meta"><strong>Pablo C.</strong> · 1 semana</div>
+            <p>Lo tuve en la muñeca y la gente no paraba de preguntar. Gran pieza para conversación.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+ 
+    <section class="cta-comunidad">
+      <h3>¿Tienes fotos de tu reloj?</h3>
+      <p>Comparte tus imágenes en redes y etiqueta a <strong>@snoopywatch</strong> para aparecer en nuestra galería.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2025 Snoopy Project — All Rights Reserved</p>
+  </footer>
+
+
+  <script>
+    const btn = document.getElementById('btnPublicar');
+    const lista = document.getElementById('listaComentarios');
+
+    btn.addEventListener('click', () => {
+      const nombre = document.getElementById('nombre').value.trim() || 'Anónimo';
+      const mensaje = document.getElementById('mensaje').value.trim();
+      if (!mensaje) { alert('Escribe un comentario antes de publicar.'); return; }
+
+     
+      const cont = document.createElement('div');
+      cont.className = 'comentario';
+
+      const avatar = document.createElement('div');
+      avatar.className = 'c-avatar';
+      avatar.textContent = nombre.split(' ').map(n => n[0] || '').slice(0,2).join('').toUpperCase();
+
+      const body = document.createElement('div');
+      body.className = 'c-body';
+      const meta = document.createElement('div');
+      meta.className = 'c-meta';
+      const strong = document.createElement('strong');
+      strong.textContent = nombre;
+      meta.appendChild(strong);
+      meta.appendChild(document.createTextNode(' · ahora'));
+
+      const p = document.createElement('p');
+      p.textContent = mensaje;
+
+      body.appendChild(meta);
+      body.appendChild(p);
+
+      cont.appendChild(avatar);
+      cont.appendChild(body);
+
+     
+      lista.insertBefore(cont, lista.firstChild);
+
+      
+      document.getElementById('nombre').value = '';
+      document.getElementById('mensaje').value = '';
+    });
+  </script>
+</body>
+</html>
